@@ -2,9 +2,6 @@ const globals = require("globals");
 
 module.exports = [
   {
-    ignores: ["backend/node_modules/**", "backend/src/**"],
-  },
-  {
     files: ["backend/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
@@ -32,14 +29,7 @@ module.exports = [
       "no-self-assign": "error",
       "no-unreachable": "error",
       "no-unsafe-finally": "error",
-      "no-unused-vars": [
-        "error",
-        {
-          argsIgnorePattern: "^_",
-          varsIgnorePattern:
-            "^(register|login|closeCustomAlert|playGame|exitGame|selectColor|goAddMoneyPage|addMoney|goGamePage)$",
-        },
-      ],
+      "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       "no-useless-catch": "error",
       "no-var": "error",
       "no-constant-condition": "error",

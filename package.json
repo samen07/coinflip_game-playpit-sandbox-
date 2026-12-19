@@ -4,8 +4,8 @@
   "scripts": {
     "lint": "eslint backend/server.js frontend/scripts.js",
     "lint:fix": "eslint backend/server.js frontend/scripts.js --fix",
-    "format": "prettier --write \"backend/**/*.js\" \"backend/*.json\" \"frontend/**/*.{html,css,js}\" \"*.{json,yml,yaml,md}\"",
-    "format:check": "prettier --check \"backend/**/*.js\" \"backend/*.json\" \"frontend/**/*.{html,css,js}\" \"*.{json,yml,yaml,md}\""
+    "format": "prettier --write \"backend/**/*.js\" \"backend/*.json\" \"frontend/**/*.{html,css,js}\" \"package.json\" \"eslint.config.js\" \".prettierrc\"",
+    "format:check": "prettier --check \"backend/**/*.js\" \"backend/*.json\" \"frontend/**/*.{html,css,js}\" \"package.json\" \"eslint.config.js\" \".prettierrc\""
   },
   "devDependencies": {
     "eslint": "^9.39.2",

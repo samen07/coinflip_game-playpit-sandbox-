@@ -359,3 +359,13 @@ async function addMoney() {
 function goGamePage() {
   window.location.href = "game.html";
 }
+
+window.register = register;
+window.login = login;
+window.closeCustomAlert = closeCustomAlert;
+window.playGame = playGame;
+window.exitGame = exitGame;
+window.selectColor = selectColor;
+window.goAddMoneyPage = goAddMoneyPage;
+window.addMoney = addMoney;
+window.goGamePage = goGamePage;
