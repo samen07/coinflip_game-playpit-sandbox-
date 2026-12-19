@@ -40,7 +40,7 @@ flowchart LR
 
     subgraph Net["Docker Compose: app_network"]
         FE["frontend: nginx:alpine (3000:80)"]
-        BE["backend: node:16 (5000:5000, DOCKER=true)"]
+        BE["backend: node:26 (5000:5000, DOCKER=true)"]
         DB["mongodb: mongo:7.0 (27017:27017)"]
         JK["jenkins: jenkins/lts (8080:8080, 50000:50000)"]
         DBVol[("Volume: mongodb_data")]
@@ -65,7 +65,8 @@ flowchart LR
 │   ├── server.js          # Express API & MongoDB connection (port 5000)
 │   ├── package.json       # Backend dependencies & Playwright test script
 │   ├── .env.example       # Sample environment variables for Docker mode
-│   ├── Dockerfile         # Backend container image
+│   ├── .dockerignore      # Excludes node_modules and local files from Docker context
+│   ├── Dockerfile         # Backend container image (node:26)
 │   └── src/tests/         # Playwright autotests (not yet re-verified)
 ├── frontend/
 │   ├── index.html         # Login / registration page
@@ -74,13 +75,12 @@ flowchart LR
 │   ├── scripts.js         # Frontend logic (targets http://localhost:5000)
 │   ├── styles.css         # Styles
 │   └── Dockerfile         # Nginx static image
-├── docker-compose.yml     # Full stack definition (MongoDB, backend, frontend, Jenkins)
-└── Dockerfile             # Root Dockerfile
+└── docker-compose.yml     # Full stack definition (MongoDB, backend, frontend, Jenkins)
 ```
 
 ## Prerequisites
 
-- **Node.js** (verified locally on `v22.11.0`, npm `11.0.0`)
+- **Node.js** (verified locally on `v22.11.0`, npm `11.0.0`; Docker backend uses `node:26` / `v26.15.1`)
 - **Docker & Docker Compose** (recommended for running MongoDB) — or a local MongoDB instance listening on `localhost:27017`
 - **`http-server`** for serving the frontend locally (`npm install -g http-server`, or run via `npx http-server`)
 
@@ -163,9 +163,8 @@ Notes:
 - `frontend` — `3000:80`
 - `jenkins` — `8080:8080`, `50000:50000`
 
-> Full stack startup via `docker compose up` has **not** been tested yet. Known discrepancies to keep in mind:
+> `docker compose build backend` has been verified on `node:26` (`v26.15.1`), while full stack startup via `docker compose up` has **not** been tested end-to-end yet.
 > - `version: '3.8'` in `docker-compose.yml` is obsolete and ignored by modern Docker Compose.
-> - Root `Dockerfile` uses `node:18` and `EXPOSE 3000`, whereas `backend/Dockerfile` uses `node:16` and `EXPOSE 5000`.
 
 ## Autotests (TODO: Verify)
 
