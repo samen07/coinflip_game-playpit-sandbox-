@@ -1,3 +1,4 @@
 node_modules/
 .idea/
-backend/tests/test_login_data.json
+backend/src/tests/test_login_data.json
+.env
