@@ -8,6 +8,55 @@ Simple web application with a Node.js/Express backend, MongoDB database, and sta
 - **Database:** MongoDB (`mongo:7.0` via Docker Compose)
 - **Frontend:** Vanilla HTML, CSS, JavaScript
 
+## Architecture
+
+### Local Startup (Verified)
+
+```mermaid
+flowchart LR
+    Browser["Browser (User)"]
+
+    subgraph Local["Host Machine"]
+        FE["frontend: http-server (port 8080 or 8081)"]
+        BE["backend: node server.js (port 5000)"]
+    end
+
+    subgraph Docker["Docker"]
+        DB["coinflip_game-mongodb (mongo:7.0, 27017:27017)"]
+        DBVol[("Volume: mongodb_data")]
+    end
+
+    Browser -->|"HTTP static HTML/JS/CSS"| FE
+    Browser -->|"REST/JSON + JWT (localhost:5000)"| BE
+    BE -->|"mongodb://localhost:27017/coinflip_game"| DB
+    DB --- DBVol
+```
+
+### Docker Compose Stack (Not Yet Verified End-to-End)
+
+```mermaid
+flowchart LR
+    Browser["Browser (User)"]
+
+    subgraph Net["Docker Compose: app_network"]
+        FE["frontend: nginx:alpine (3000:80)"]
+        BE["backend: node:16 (5000:5000, DOCKER=true)"]
+        DB["mongodb: mongo:7.0 (27017:27017)"]
+        JK["jenkins: jenkins/lts (8080:8080, 50000:50000)"]
+        DBVol[("Volume: mongodb_data")]
+        JKVol[("Volume: jenkins_home")]
+    end
+
+    Browser -->|"HTTP localhost:3000"| FE
+    Browser -->|"REST/JSON + JWT localhost:5000"| BE
+    Browser -->|"HTTP localhost:8080"| JK
+    BE -->|"mongodb://mongodb:27017/coinflip_game"| DB
+    DB --- DBVol
+    JK --- JKVol
+```
+
+> Note: in Docker Compose mode, `frontend` (`nginx`) serves static files only and does not proxy API calls — the browser sends requests directly to `http://localhost:5000` (configured in `frontend/scripts.js`). Also, port `8080` is used by Jenkins while the frontend moves to port `3000`.
+
 ## Project Structure
 
 ```text
