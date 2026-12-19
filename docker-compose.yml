@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   mongodb:
@@ -12,7 +12,6 @@ services:
       - MONGO_INITDB_DATABASE=coinflip_game
     networks:
       - app_network
-
 
   backend:
     build:

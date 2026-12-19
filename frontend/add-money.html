@@ -1,40 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Add Money</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-</head>
-<body data-page="add-money">
-<div class="form-container">
-    <h2>Add money page</h2>
-    <h4>Please support Ukraine, and add money to your game account for free using this page!</h4>
-    <br>
-    <h5>If you need assist in search whom to donate, you can go to:</h5>
-    <a href="https://savelife.in.ua/">Come back alive</a> is non-governmental organisation fund<br>
-    <a href="https://u24.gov.ua/">United 24</a> one-click donations to Ukraine from anywhere<br>
-    <a href="https://www.socialdrone.com.ua/">SDUA</a> direct donation to SocialDroneUa for FPV build<br>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+  </head>
+  <body data-page="add-money">
+    <div class="form-container">
+      <h2>Add money page</h2>
+      <h4>Please support Ukraine, and add money to your game account for free using this page!</h4>
+      <br />
+      <h5>If you need assist in search whom to donate, you can go to:</h5>
+      <a href="https://savelife.in.ua/">Come back alive</a> is non-governmental organisation fund<br />
+      <a href="https://u24.gov.ua/">United 24</a> one-click donations to Ukraine from anywhere<br />
+      <a href="https://www.socialdrone.com.ua/">SDUA</a> direct donation to SocialDroneUa for FPV
+      build<br />
 
-    <form id="add-money-form">
+      <form id="add-money-form">
         <label for="amount">Enter amount:</label>
-        <input type="number" id="amount" required min="1" placeholder="example, 100 UAH">
-        <br>
+        <input type="number" id="amount" required min="1" placeholder="example, 100 UAH" />
+        <br />
 
         <div class="btn-group">
-            <button type="button" onclick="addMoney()">Add</button>
-            <button type="button" onclick="goGamePage()">Exit</button>
+          <button type="button" onclick="addMoney()">Add</button>
+          <button type="button" onclick="goGamePage()">Exit</button>
         </div>
-    </form>
+      </form>
 
-    <div class="custom-alert-overlay" id="alert-overlay"></div>
-    <div class="custom-alert" id="custom-alert">
+      <div class="custom-alert-overlay" id="alert-overlay"></div>
+      <div class="custom-alert" id="custom-alert">
         <h3 id="alert-message">Alert MSG</h3>
         <button onclick="closeCustomAlert()">Close</button>
+      </div>
     </div>
-</div>
 
-<script src="scripts.js"></script>
-</body>
+    <script src="scripts.js"></script>
+  </body>
 </html>
