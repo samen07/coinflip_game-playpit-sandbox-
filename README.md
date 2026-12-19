@@ -40,7 +40,7 @@ flowchart LR
 
     subgraph Net["Docker Compose: app_network"]
         FE["frontend: nginx:alpine (3000:80)"]
-        BE["backend: node:16 (5000:5000, DOCKER=true)"]
+        BE["backend: node:26 (5000:5000, DOCKER=true)"]
         DB["mongodb: mongo:7.0 (27017:27017)"]
         JK["jenkins: jenkins/lts (8080:8080, 50000:50000)"]
         DBVol[("Volume: mongodb_data")]
@@ -55,7 +55,7 @@ flowchart LR
     JK --- JKVol
 ```
 
-> Note: in Docker Compose mode, `frontend` (`nginx`) serves static files only and does not proxy API calls- the browser sends requests directly to `http://localhost:5000` (configured in `frontend/scripts.js`). Also, port `8080` is used by Jenkins while the frontend moves to port `3000`.
+> Note: in Docker Compose mode, `frontend` (`nginx`) serves static files only and does not proxy API calls — the browser sends requests directly to `http://localhost:5000` (configured in `frontend/scripts.js`). Also, port `8080` is used by Jenkins while the frontend moves to port `3000`.
 
 ## Project Structure
 
@@ -65,7 +65,8 @@ flowchart LR
 │   ├── server.js          # Express API & MongoDB connection (port 5000)
 │   ├── package.json       # Backend dependencies & Playwright test script
 │   ├── .env.example       # Sample environment variables for Docker mode
-│   ├── Dockerfile         # Backend container image
+│   ├── .dockerignore      # Excludes node_modules and local files from Docker context
+│   ├── Dockerfile         # Backend container image (node:26)
 │   └── src/tests/         # Playwright autotests (not yet re-verified)
 ├── frontend/
 │   ├── index.html         # Login / registration page
@@ -74,14 +75,13 @@ flowchart LR
 │   ├── scripts.js         # Frontend logic (targets http://localhost:5000)
 │   ├── styles.css         # Styles
 │   └── Dockerfile         # Nginx static image
-├── docker-compose.yml     # Full stack definition (MongoDB, backend, frontend, Jenkins)
-└── Dockerfile             # Root Dockerfile
+└── docker-compose.yml     # Full stack definition (MongoDB, backend, frontend, Jenkins)
 ```
 
 ## Prerequisites
 
-- **Node.js** (verified locally on `v22.11.0`, npm `11.0.0`)
-- **Docker & Docker Compose** (recommended for running MongoDB)- or a local MongoDB instance listening on `localhost:27017`
+- **Node.js** (verified locally on `v22.11.0`, npm `11.0.0`; Docker backend uses `node:26` / `v26.15.1`)
+- **Docker & Docker Compose** (recommended for running MongoDB) — or a local MongoDB instance listening on `localhost:27017`
 - **`http-server`** for serving the frontend locally (`npm install -g http-server`, or run via `npx http-server`)
 
 ## Local Startup (Verified)
@@ -119,7 +119,7 @@ Connected to MongoDB at mongodb://localhost:27017/coinflip_game
 Notes:
 - The backend uses native **`bcrypt`** (not `bcryptjs`), installed automatically by `npm install` from `backend/package.json`.
 - There is no `npm start` script in `backend/package.json` yet; use `node server.js`.
-- There is no `/` or `/health` endpoint- seeing `Cannot GET /` when opening `http://localhost:5000/` in a browser is expected and confirms Express is responding.
+- There is no `/` or `/health` endpoint — seeing `Cannot GET /` when opening `http://localhost:5000/` in a browser is expected and confirms Express is responding.
 - **Environment variables:** when running locally without `DOCKER=true`, `backend/.env` is **ignored** and `backend/server.js` connects directly to `mongodb://localhost:27017/coinflip_game`. See `backend/.env.example` for the `MONGODB_URI` variable used with Docker Compose.
 
 ### 3. Start the Frontend
@@ -142,7 +142,7 @@ Notes:
 | Method | Path | Auth | Body / Notes |
 | --- | --- | --- | --- |
 | `POST` | `/register` | No | `{ "email", "password" }` |
-| `POST` | `/login` | No | `{ "email", "password" }`- returns `{ "message", "token" }` |
+| `POST` | `/login` | No | `{ "email", "password" }` — returns `{ "message", "token" }` |
 | `POST` | `/logout` | Bearer token | Revokes token in memory |
 | `GET` | `/balance` | Bearer token | Returns current user balance |
 | `POST` | `/play` | Bearer token | `{ "bet", "choice" }` where `choice` is `"black"`, `"red"`, or `"zero"` |
@@ -158,14 +158,13 @@ Notes:
 
 `docker-compose.yml` defines the following services and host ports:
 
-- `mongodb`- `27017:27017`
-- `backend`- `5000:5000` (`DOCKER=true`, `MONGODB_URI=mongodb://mongodb:27017/coinflip_game`)
-- `frontend`- `3000:80`
-- `jenkins`- `8080:8080`, `50000:50000`
+- `mongodb` — `27017:27017`
+- `backend` — `5000:5000` (`DOCKER=true`, `MONGODB_URI=mongodb://mongodb:27017/coinflip_game`)
+- `frontend` — `3000:80`
+- `jenkins` — `8080:8080`, `50000:50000`
 
-> Full stack startup via `docker compose up` has **not** been tested yet. Known discrepancies to keep in mind:
+> `docker compose build backend` has been verified on `node:26` (`v26.15.1`), while full stack startup via `docker compose up` has **not** been tested end-to-end yet.
 > - `version: '3.8'` in `docker-compose.yml` is obsolete and ignored by modern Docker Compose.
-> - Root `Dockerfile` uses `node:18` and `EXPOSE 3000`, whereas `backend/Dockerfile` uses `node:16` and `EXPOSE 5000`.
 
 ## Autotests (TODO: Verify)
 
