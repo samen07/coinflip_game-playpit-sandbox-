@@ -117,7 +117,6 @@ Connected to MongoDB at mongodb://localhost:27017/coinflip_game
 ```
 
 Notes:
-
 - The backend uses native **`bcrypt`** (not `bcryptjs`), installed automatically by `npm install` from `backend/package.json`.
 - There is no `npm start` script in `backend/package.json` yet; use `node server.js`.
 - There is no `/` or `/health` endpoint — seeing `Cannot GET /` when opening `http://localhost:5000/` in a browser is expected and confirms Express is responding.
@@ -135,20 +134,19 @@ http-server .
 Open `http://localhost:8080` in your browser.
 
 Notes:
-
 - If port `8080` is already in use, `http-server` automatically binds to the next available port (e.g., `http://localhost:8081`).
 - `frontend/scripts.js` expects the backend at `http://localhost:5000`.
 
 ## API Endpoints
 
-| Method | Path         | Auth         | Body / Notes                                                            |
-| ------ | ------------ | ------------ | ----------------------------------------------------------------------- |
-| `POST` | `/register`  | No           | `{ "email", "password" }`                                               |
-| `POST` | `/login`     | No           | `{ "email", "password" }` — returns `{ "message", "token" }`            |
-| `POST` | `/logout`    | Bearer token | Revokes token in memory                                                 |
-| `GET`  | `/balance`   | Bearer token | Returns current user balance                                            |
-| `POST` | `/play`      | Bearer token | `{ "bet", "choice" }` where `choice` is `"black"`, `"red"`, or `"zero"` |
-| `POST` | `/add-money` | Bearer token | `{ "amount" }`                                                          |
+| Method | Path | Auth | Body / Notes |
+| --- | --- | --- | --- |
+| `POST` | `/register` | No | `{ "email", "password" }` |
+| `POST` | `/login` | No | `{ "email", "password" }` — returns `{ "message", "token" }` |
+| `POST` | `/logout` | Bearer token | Revokes token in memory |
+| `GET` | `/balance` | Bearer token | Returns current user balance |
+| `POST` | `/play` | Bearer token | `{ "bet", "choice" }` where `choice` is `"black"`, `"red"`, or `"zero"` |
+| `POST` | `/add-money` | Bearer token | `{ "amount" }` |
 
 ## Troubleshooting
 
@@ -166,7 +164,6 @@ Notes:
 - `jenkins` — `8080:8080`, `50000:50000`
 
 > `docker compose build backend` has been verified on `node:26` (`v26.15.1`), while full stack startup via `docker compose up` has **not** been tested end-to-end yet.
->
 > - `version: '3.8'` in `docker-compose.yml` is obsolete and ignored by modern Docker Compose.
 
 ## Autotests (TODO: Verify)
