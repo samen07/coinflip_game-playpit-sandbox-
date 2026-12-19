@@ -5,11 +5,13 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "npx playwright test"
+    "test": "npx playwright test",
+    "lint": "npm --prefix .. run lint",
+    "format": "npm --prefix .. run format",
+    "format:check": "npm --prefix .. run format:check"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
-    "prettier": "^3.4.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.2"
   },

@@ -1,0 +1,7 @@
+node_modules/
+.git/
+.idea/
+coverage/
+backend/package-lock.json
+package-lock.json
+backend/src/tests/**/*-snapshots/

@@ -1,0 +1,15 @@
+{
+  "name": "coinflip-game",
+  "private": true,
+  "scripts": {
+    "lint": "eslint backend/server.js frontend/scripts.js",
+    "lint:fix": "eslint backend/server.js frontend/scripts.js --fix",
+    "format": "prettier --write \"backend/**/*.js\" \"backend/*.json\" \"frontend/**/*.{html,css,js}\" \"package.json\" \"eslint.config.js\" \".prettierrc\"",
+    "format:check": "prettier --check \"backend/**/*.js\" \"backend/*.json\" \"frontend/**/*.{html,css,js}\" \"package.json\" \"eslint.config.js\" \".prettierrc\""
+  },
+  "devDependencies": {
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "prettier": "^3.7.4"
+  }
+}

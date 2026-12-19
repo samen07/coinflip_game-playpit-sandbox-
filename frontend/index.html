@@ -1,36 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="us">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coin Flip Game - Login 3.2.2025</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-</head>
-<body data-page="index">
-<div class="form-container" data-testid="form-container">
-    <h1 data-testid="title">Coin Flip Game</h1>
-    <h2 data-testid="subtitle">Login or Register</h2>
-    <form id="auth-form" data-testid="auth-form">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+  </head>
+  <body data-page="index">
+    <div class="form-container" data-testid="form-container">
+      <h1 data-testid="title">Coin Flip Game</h1>
+      <h2 data-testid="subtitle">Login or Register</h2>
+      <form id="auth-form" data-testid="auth-form">
         <label for="email" data-testid="email-label">Email:</label>
-        <input type="email" id="email" placeholder="example@email.com" required data-testid="email-input">
+        <input
+          type="email"
+          id="email"
+          placeholder="example@email.com"
+          required
+          data-testid="email-input"
+        />
 
         <label for="password" data-testid="password-label">Пароль:</label>
-        <input type="password" id="password" placeholder="Enter password" required data-testid="password-input">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          required
+          data-testid="password-input"
+        />
 
         <div class="btn-group" data-testid="btn-group">
-            <button type="button" onclick="register()" data-testid="register-button">Register</button>
-            <button type="button" onclick="login()" data-testid="login-button">Login</button>
+          <button type="button" onclick="register()" data-testid="register-button">Register</button>
+          <button type="button" onclick="login()" data-testid="login-button">Login</button>
         </div>
-    </form>
-</div>
+      </form>
+    </div>
 
-<!-- Custom alert -->
-<div class="custom-alert-overlay" id="alert-overlay" data-testid="alert-overlay"></div>
-<div class="custom-alert" id="custom-alert" data-testid="custom-alert">
-    <h3 id="alert-message" data-testid="alert-message">Alert MSG</h3>
-    <button onclick="closeCustomAlert()" data-testid="alert-close-button">Close</button>
-</div>
-<script src="scripts.js"></script>
-</body>
+    <!-- Custom alert -->
+    <div class="custom-alert-overlay" id="alert-overlay" data-testid="alert-overlay"></div>
+    <div class="custom-alert" id="custom-alert" data-testid="custom-alert">
+      <h3 id="alert-message" data-testid="alert-message">Alert MSG</h3>
+      <button onclick="closeCustomAlert()" data-testid="alert-close-button">Close</button>
+    </div>
+    <script src="scripts.js"></script>
+  </body>
 </html>
