@@ -1,0 +1,39 @@
+name: Version Bump Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check version bump for changed components
+        run: |
+          BASE_REF="origin/${{ github.base_ref }}"
+          FAILED=0
+
+          check_component() {
+            local dir="$1"
+            local version_file="$2"
+
+            if git diff --name-only "${BASE_REF}...HEAD" -- "$dir" | grep -q .; then
+              local old_ver new_ver
+              old_ver=$(git show "${BASE_REF}:${version_file}" 2>/dev/null | jq -r '.version // empty' || true)
+              new_ver=$(jq -r '.version // empty' "${version_file}" 2>/dev/null || true)
+
+              if [ -z "$new_ver" ] || [ "$old_ver" = "$new_ver" ]; then
+                echo "::error::Files in ${dir}/ changed, please bump \"version\" in ${version_file} (current: ${new_ver:-missing})."
+                FAILED=1
+              fi
+            fi
+          }
+
+          check_component "backend" "backend/package.json"
+          check_component "frontend" "frontend/version.json"
+
+          exit "$FAILED"
