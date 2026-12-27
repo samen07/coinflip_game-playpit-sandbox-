@@ -2,6 +2,9 @@ const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { version: backendVersion } = require("./package.json");
+
+const DB_SCHEMA_VERSION = 1;
 
 const app = express();
 
@@ -22,6 +25,17 @@ const connectWithRetry = async (retries = 5, delay = 5000) => {
   try {
     await mongoose.connect(mongoURI);
     console.log(`Connected to MongoDB at ${mongoURI}`);
+    try {
+      await mongoose.connection.db
+        .collection("meta")
+        .updateOne(
+          { _id: "schema" },
+          { $setOnInsert: { version: DB_SCHEMA_VERSION } },
+          { upsert: true },
+        );
+    } catch (metaErr) {
+      console.error("Failed to initialize schema version:", metaErr.message);
+    }
     return;
   } catch (err) {
     const attempt = 6 - retries;
@@ -180,6 +194,38 @@ app.post("/add-money", async (req, res) => {
   return res.status(200).json({
     message: `Balance successfully added: ${amount} UAH!`,
     new_balance: user.balance,
+  });
+});
+
+// Health & version info
+app.get("/health", async (req, res) => {
+  const isConnected = mongoose.connection.readyState === 1;
+  let engine = null;
+  let schema = null;
+
+  if (isConnected) {
+    try {
+      const info = await mongoose.connection.db.admin().serverInfo();
+      engine = info.version || null;
+    } catch {
+      engine = null;
+    }
+    try {
+      const metaDoc = await mongoose.connection.db.collection("meta").findOne({ _id: "schema" });
+      schema = metaDoc?.version ?? DB_SCHEMA_VERSION;
+    } catch {
+      schema = DB_SCHEMA_VERSION;
+    }
+  }
+
+  res.status(isConnected ? 200 : 503).json({
+    status: isConnected ? "ok" : "degraded",
+    backend: backendVersion,
+    db: {
+      connected: isConnected,
+      engine,
+      schema,
+    },
   });
 });
 //return res.status(400).json({ error: 'Token not received' });
