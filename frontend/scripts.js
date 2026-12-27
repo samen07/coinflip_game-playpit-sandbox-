@@ -35,7 +35,49 @@ window.onload = function () {
   } else {
     initIndexPage();
   }
+
+  loadVersionInfo();
 };
+
+async function loadVersionInfo() {
+  const footer = document.getElementById("version-footer");
+  if (!footer) return;
+
+  const [feResult, beResult] = await Promise.allSettled([
+    fetch("version.json", { cache: "no-store" }),
+    fetch(backendUrl + "/health", { cache: "no-store" }),
+  ]);
+
+  let feVersion = "unknown";
+  if (feResult.status === "fulfilled" && feResult.value.ok) {
+    try {
+      const feData = await feResult.value.json();
+      feVersion = feData.version || "unknown";
+    } catch {
+      feVersion = "unknown";
+    }
+  }
+
+  if (beResult.status === "fulfilled") {
+    try {
+      const beData = await beResult.value.json();
+      const beVersion = beData.backend || "unknown";
+
+      if (beData.db && beData.db.connected) {
+        const engine = beData.db.engine || "unknown";
+        const schema = beData.db.schema ?? "?";
+        footer.textContent = `FE v${feVersion} · BE v${beVersion} · DB ${engine} (schema v${schema})`;
+      } else {
+        footer.textContent = `FE v${feVersion} · BE v${beVersion} · DB offline`;
+      }
+      return;
+    } catch {
+      // fall through to BE offline
+    }
+  }
+
+  footer.textContent = `FE v${feVersion} · BE offline`;
+}
 
 const canvas = document.getElementById("rouletteCanvas");
 let ctx = null;
